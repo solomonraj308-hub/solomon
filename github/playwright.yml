@@ -1,0 +1,27 @@
+name: Playwright Automation Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Pytest and Playwright
+        run: |
+          pip install pytest playwright
+          playwright install --with-deps chromium
+
+      - name: Run Swag Labs Tests
+        run: pytest -v
