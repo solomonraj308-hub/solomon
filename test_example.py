@@ -5,5 +5,14 @@ def test_google_title():
         browser = p.chromium.launch()
         page = browser.new_page()
         page.goto("https://google.com")
-        assert "Google" in page.title()
+        
+        # 1. Print text output to the terminal
+        title = page.title()
+        print(f"\nPage Title is: {title}")
+        print(f"Current URL is: {page.url}")
+        
+        # 2. Save a visual screenshot of the page
+        page.screenshot(path="google_page.png")
+        
+        assert "Google" in title
         browser.close()
